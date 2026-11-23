@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="meta_title">Kitta — O Checklist de Contas a Pagar com Lembretes</title>
+    <meta name="description"
+        content="Substitua o caderninho e o checklist manual. O Kitta organiza suas contas a pagar, soma o total do mês e te avisa antes de vencer. Simples, prático e 100% no seu celular.">
+    <meta name="theme-color" content="#f1f8f5">
+
+    <!-- favicons (caminhos relativos para funcionar em subdiretorio do gitHub pages) -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- fonte hospedada localmente: sem requisicoes a terceiros -->
+    <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- habilita o menu mobile por js; sem js o menu continua visivel -->
+    <script>document.documentElement.classList.add('js');</script>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- sprite de icones (traco unico, herda a cor do texto) -->
+    <svg class="sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12" /></symbol>
+        <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" /></symbol>
+        <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9" /></symbol>
+        <symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></symbol>
+        <symbol id="i-close" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></symbol>
+        <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /><polyline points="9 12 11 14 15 10" /></symbol>
+        <symbol id="i-repeat" viewBox="0 0 24 24"><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></symbol>
+        <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" /><path d="M13.73 21a2 2 0 0 1-3.46 0" /></symbol>
+        <symbol id="i-bars" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></symbol>
+        <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" /></symbol>
+        <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" /><path d="M13 13l6 6" /></symbol>
+    </svg>
+
+    <a class="skip-link" href="#conteudo" data-i18n="skip_link">Ir para o conteúdo</a>
+
+    <!-- cabecalho -->
+    <header class="site-header" id="topo">
+        <div class="container site-header__bar">
+            <a class="brand" href="#topo" aria-label="Kitta">
+                <img class="brand__mark" src="assets/img/logo.png" alt="" width="36" height="36">
+                <span class="brand__name">Kitta</span>
+            </a>
+
+            <nav class="site-nav" id="site-nav">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="#sobre" data-i18n="nav_about">Sobre</a></li>
+                    <li><a class="site-nav__link" href="#recursos" data-i18n="nav_features">Recursos</a></li>
+                    <li><a class="site-nav__link" href="#comparativo" data-i18n="nav_pro">Kitta Pro</a></li>
+                    <li><a class="site-nav__link" href="privacy/index.html" data-i18n="nav_privacy">Privacidade</a></li>
+                </ul>
+                <a class="btn btn--primary site-nav__panel-cta"
+                    href="https://play.google.com/store/apps/details?id=com.joanatas.kitta" target="_blank"
+                    rel="noopener">
+                    <svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
+                    <span data-i18n="nav_btn_play">Google Play</span>
+                </a>
+            </nav>
+
+            <div class="site-header__tools">
+                <div class="lang">
+                    <svg class="icon lang__icon" aria-hidden="true" focusable="false"><use href="#i-globe" /></svg>
+                    <span class="lang__text-full" id="lang-text-full">Português (BR)</span>
+                    <span class="lang__text-short" id="lang-text-short">PT-BR</span>
+                    <svg class="icon lang__chevron" aria-hidden="true" focusable="false"><use href="#i-chevron" /></svg>
+                    <select class="lang__select" id="lang-select" aria-label="Idioma / Language">
+                        <option value="pt-BR">Português (BR)</option>
+                        <option value="pt-PT">Português (PT)</option>
+                        <option value="en-US">English (US)</option>
+                        <option value="en-GB">English (UK)</option>
+                        <option value="es">Español (LA)</option>
+                        <option value="es-ES">Español (ES)</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="it">Italiano</option>
+                        <option value="nl">Nederlands</option>
+                        <option value="pl">Polski</option>
+                    </select>
+                </div>
+                <a class="btn btn--primary btn--sm header-cta"
+                    href="https://play.google.com/store/apps/details?id=com.joanatas.kitta" target="_blank"
+                    rel="noopener">
+                    <svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
+                    <span data-i18n="nav_btn_play">Google Play</span>
+                </a>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"
+                    aria-label="Menu" data-i18n-aria="nav_menu">
+                    <svg class="icon menu-toggle__open" aria-hidden="true" focusable="false"><use href="#i-menu" /></svg>
+                    <svg class="icon menu-toggle__close" aria-hidden="true" focusable="false"><use href="#i-close" /></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="conteudo">
+
+        <!-- hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero__grid">
+                <div class="hero__copy">
+                    <h1 class="hero__title" id="hero-title" data-i18n="hero_title">O checklist de contas que você
+                        sempre quis, direto no seu celular.</h1>
+                    <p class="hero__lead" data-i18n-html="hero_subtitle">Chega de apps complicados que pedem para
+                        anotar cada cafezinho ou conectar na conta do banco. O Kitta foi feito para quem só quer saber
+                        uma coisa: <strong>quais contas tenho para pagar este mês, quanto vai dar o total e nunca mais
+                            esquecer de um vencimento.</strong></p>
+                    <div class="hero__actions">
+                        <a class="btn btn--primary btn--lg"
+                            href="https://play.google.com/store/apps/details?id=com.joanatas.kitta" target="_blank"
+                            rel="noopener">
+                            <svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
+                            <span data-i18n="cta_download">Baixar no Google Play</span>
+                        </a>
+                        <a class="btn btn--ghost btn--lg" href="#recursos" data-i18n="hero_cta_features">Conhecer
+                            Funcionalidades</a>
+                    </div>
+                    <ul class="hero__facts">
+                        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="tag_offline">100% no Celular</span></li>
+                        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="tag_privacy">Sem Conexão Bancária</span></li>
+                        <li><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="tag_pro">Kitta Pro Opcional</span></li>
+                    </ul>
+                </div>
+
+                <!-- folha de contas interativa: demonstra o comportamento central do app -->
+                <div class="hero__demo">
+                    <div class="sheet-wrap">
+                        <div class="sheet" data-demo role="group" aria-labelledby="demo-hint">
+                            <div class="sheet__summary">
+                                <div class="stat">
+                                    <span class="stat__label" data-i18n="demo_total">Total</span>
+                                    <span class="stat__value" data-stat="total">2.450,00</span>
+                                </div>
+                                <div class="stat stat--paid">
+                                    <span class="stat__label" data-i18n="demo_paid">Pago</span>
+                                    <span class="stat__value" data-stat="paid">0,00</span>
+                                </div>
+                                <div class="stat stat--pending">
+                                    <span class="stat__label" data-i18n="demo_pending">Pendente</span>
+                                    <span class="stat__value" data-stat="pending">2.450,00</span>
+                                </div>
+                            </div>
+                            <div class="sheet__progress" aria-hidden="true"><span class="sheet__progress-bar"></span></div>
+
+                            <ul class="bills">
+                                <li class="bills__item">
+                                    <label class="bill bill--soon" data-amount="1200" data-days="2">
+                                        <input class="bill__input" type="checkbox">
+                                        <span class="bill__mark" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                                        <span class="bill__text">
+                                            <span class="bill__name" data-i18n="demo_b1">Aluguel</span>
+                                            <span class="bill__due"></span>
+                                        </span>
+                                        <span class="bill__amount">1.200,00</span>
+                                    </label>
+                                </li>
+                                <li class="bills__item">
+                                    <label class="bill bill--soon" data-amount="120" data-days="4">
+                                        <input class="bill__input" type="checkbox">
+                                        <span class="bill__mark" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                                        <span class="bill__text">
+                                            <span class="bill__name" data-i18n="demo_b2">Internet</span>
+                                            <span class="bill__due"></span>
+                                        </span>
+                                        <span class="bill__amount">120,00</span>
+                                    </label>
+                                </li>
+                                <li class="bills__item">
+                                    <label class="bill bill--later" data-amount="180" data-days="8">
+                                        <input class="bill__input" type="checkbox">
+                                        <span class="bill__mark" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                                        <span class="bill__text">
+                                            <span class="bill__name" data-i18n="demo_b3">Luz</span>
+                                            <span class="bill__due"></span>
+                                        </span>
+                                        <span class="bill__amount">180,00</span>
+                                    </label>
+                                </li>
+                                <li class="bills__item">
+                                    <label class="bill bill--later" data-amount="950" data-days="13">
+                                        <input class="bill__input" type="checkbox">
+                                        <span class="bill__mark" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                                        <span class="bill__text">
+                                            <span class="bill__name" data-i18n="demo_b4">Cartão</span>
+                                            <span class="bill__due"></span>
+                                        </span>
+                                        <span class="bill__amount">950,00</span>
+                                    </label>
+                                </li>
+                            </ul>
+
+                            <p class="sheet__hint" id="demo-hint">
+                                <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pointer" /></svg>
+                                <span data-i18n="demo_hint">Experimente: marque as contas como pagas</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- faixa de privacidade -->
+        <section class="trust" aria-labelledby="trust-title">
+            <div class="container trust__inner">
+                <svg class="icon trust__icon" aria-hidden="true" focusable="false"><use href="#i-shield" /></svg>
+                <div class="trust__body">
+                    <h2 class="trust__title" id="trust-title" data-i18n="alert_privacy_title">Totalmente Privado e Sem
+                        Complicação</h2>
+                    <p class="trust__text" data-i18n="alert_privacy_text">Suas contas ficam salvas exclusivamente na
+                        memória do seu celular. Não pedimos CPF, não conectamos a contas bancárias e não enviamos nada
+                        para servidores na nuvem.</p>
+                </div>
+                <a class="btn btn--ghost" href="privacy/index.html" data-i18n="hero_cta_privacy">Ler Política de
+                    Privacidade</a>
+            </div>
+        </section>
+
+        <!-- sobre -->
+        <section class="section section--mint" id="sobre" aria-labelledby="sobre-title">
+            <div class="container about">
+                <div class="about__story">
+                    <h2 class="section__title" id="sobre-title" data-i18n="about_title">Sobre o Kitta</h2>
+                    <p class="section__sub" data-i18n="about_tag">A Origem do App</p>
+                    <p class="prose" data-i18n-html="about_p1">O <strong>Kitta</strong> nasceu de uma necessidade real:
+                        durante muito tempo, a organização das contas era feita em uma lista no papel ou bloco de
+                        notas. As contas do mês eram anotadas com valor e data de vencimento, e iam sendo riscadas
+                        conforme eram pagas. Mas esse checklist manual trazia dores de cabeça constantes: no fim do mês
+                        era preciso desmarcar tudo na mão ou reescrever a folha do zero; se você esquecesse de abrir a
+                        lista, a conta vencia e vinham os juros; não dava para saber a soma exata necessária para
+                        quitar o mês; e não havia histórico nenhum das contas já pagas.</p>
+                    <p class="prose" data-i18n-html="about_p2">O Kitta foi criado para ser o substituto perfeito desse
+                        caderninho, mantendo a simplicidade absoluta. Ele <strong>não</strong> quer que você perca
+                        tempo anotando cada moeda gasta nem conecta na sua conta bancária. Ele apenas organiza suas
+                        contas do mês, repete tudo automaticamente para o mês seguinte, mostra quanto dinheiro você
+                        precisa ter e te avisa antes de vencer para nunca mais pagar juros.</p>
+                </div>
+
+                <ul class="benefits">
+                    <li class="benefit">
+                        <span class="benefit__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-repeat" /></svg></span>
+                        <div>
+                            <h3 class="benefit__title" data-i18n="about_box1_title">Sem Reescrever Listas</h3>
+                            <p class="benefit__text" data-i18n="about_box1_text">Virou o mês? Suas contas fixas já
+                                aparecem prontas no novo mês, sem precisar apagar ou reescrever tudo na mão.</p>
+                        </div>
+                    </li>
+                    <li class="benefit">
+                        <span class="benefit__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bell" /></svg></span>
+                        <div>
+                            <h3 class="benefit__title" data-i18n="about_box2_title">Lembretes Confiáveis</h3>
+                            <p class="benefit__text" data-i18n="about_box2_text">Receba avisos no dia do vencimento e
+                                com antecedência para nunca mais esquecer um boleto.</p>
+                        </div>
+                    </li>
+                    <li class="benefit">
+                        <span class="benefit__icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-bars" /></svg></span>
+                        <div>
+                            <h3 class="benefit__title" data-i18n="about_box3_title">Total na Ponta do Lápis</h3>
+                            <p class="benefit__text" data-i18n="about_box3_text">Veja na hora o valor exato necessário
+                                para quitar o mês, o que já foi pago e o que ainda falta pagar.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- recursos -->
+        <section class="section" id="recursos" aria-labelledby="recursos-title">
+            <div class="container">
+                <header class="section__head">
+                    <h2 class="section__title" id="recursos-title" data-i18n="features_title">Tudo o que você precisa,
+                        sem complicação</h2>
+                    <p class="section__sub" data-i18n="features_subtitle">A facilidade de um checklist com o poder dos
+                        lembretes automáticos e total privacidade.</p>
+                </header>
+
+                <ul class="checklist">
+                    <li class="check-item">
+                        <span class="check-item__box" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                        <div>
+                            <h3 class="check-item__title" data-i18n="f1_title">Checklist de Contas do Mês</h3>
+                            <p class="check-item__text" data-i18n="f1_desc">Cadastre suas contas fixas e variáveis com
+                                vencimento e valor. Marque como paga com um toque e acompanhe o que falta.</p>
+                        </div>
+                    </li>
+                    <li class="check-item">
+                        <span class="check-item__box" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                        <div>
+                            <h3 class="check-item__title" data-i18n="f2_title">Lembretes no Dia Certo</h3>
+                            <p class="check-item__text" data-i18n="f2_desc">Avisos no celular no dia do vencimento e
+                                com antecedência no horário que você escolher, evitando multas e juros por atraso.</p>
+                        </div>
+                    </li>
+                    <li class="check-item">
+                        <span class="check-item__box" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                        <div>
+                            <h3 class="check-item__title" data-i18n="f3_title">Pronto para o Mês Seguinte</h3>
+                            <p class="check-item__text" data-i18n="f3_desc">Suas contas recorrentes repetem
+                                automaticamente a cada mês. Chega de desmarcar itens ou refazer listas do zero.</p>
+                        </div>
+                    </li>
+                    <li class="check-item">
+                        <span class="check-item__box" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                        <div>
+                            <h3 class="check-item__title" data-i18n="f4_title">Cálculo do Total do Mês</h3>
+                            <p class="check-item__text" data-i18n="f4_desc">Saiba com antecedência quanto dinheiro você
+                                precisa ter para pagar todas as contas do mês e quanto ainda resta quitar.</p>
+                        </div>
+                    </li>
+                    <li class="check-item">
+                        <span class="check-item__box" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                        <div>
+                            <h3 class="check-item__title" data-i18n="f5_title">Histórico dos Meses Anteriores</h3>
+                            <p class="check-item__text" data-i18n="f5_desc">Consulte facilmente o que foi pago nos
+                                meses passados com datas e valores, sem perder nenhum registro antigo.</p>
+                        </div>
+                    </li>
+                    <li class="check-item">
+                        <span class="check-item__box" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                        <div>
+                            <h3 class="check-item__title" data-i18n="f6_title">100% no seu Celular e Sem Internet</h3>
+                            <p class="check-item__text" data-i18n="f6_desc">Sem conexão bancária, sem senhas e sem
+                                servidores na nuvem. Suas contas ficam salvas apenas na memória do seu próprio
+                                aparelho.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- comparativo gratuito x pro -->
+        <section class="section section--mint" id="comparativo" aria-labelledby="comp-title">
+            <div class="container">
+                <header class="section__head">
+                    <h2 class="section__title" id="comp-title" data-i18n="comp_title">Kitta Gratuito vs Kitta Pro</h2>
+                    <p class="section__sub" data-i18n="comp_subtitle">O modo gratuito resolve tudo o que você precisa
+                        no dia a dia. O Kitta Pro traz comodidades extras para quem quer um controle a mais.</p>
+                </header>
+
+                <div class="compare">
+                    <table class="compare__table">
+                        <colgroup class="compare__cols">
+                            <col class="compare__col-feature">
+                            <col class="compare__col-free">
+                            <col class="compare__col-pro">
+                        </colgroup>
+                        <thead class="compare__head">
+                            <tr>
+                                <th class="compare__head-cell" scope="col" data-i18n="comp_col_feature">Funcionalidade</th>
+                                <th class="compare__head-cell" scope="col" data-i18n="comp_col_free">Kitta Gratuito</th>
+                                <th class="compare__head-cell compare__head-cell--pro" scope="col">
+                                    <span class="compare__pro-label"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-crown" /></svg><span data-i18n="comp_col_pro">Kitta Pro</span></span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r1_title">Cadastro e Gestão de Contas a Pagar</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r1_free">Ilimitado</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r1_pro">Ilimitado</span></span></td>
+                            </tr>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r2_title">Lembretes e Avisos de Vencimento</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r2_free">Sim</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r2_pro">Sim</span></span></td>
+                            </tr>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r3_title">Renovação Automática para o Mês Seguinte</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r3_free">Sim</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r3_pro">Sim</span></span></td>
+                            </tr>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r4_title">Cálculo do Total a Pagar, Pago e Pendente</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r4_free">Sim</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r4_pro">Sim</span></span></td>
+                            </tr>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r5_title">Histórico Completo dos Meses Anteriores</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r5_free">Sim</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r5_pro">Sim</span></span></td>
+                            </tr>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r6_title">Módulo de Recebimentos (Salário e Entradas)</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value cell-value--none"><span data-i18n="comp_r6_free">—</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r6_pro">Completo</span></span></td>
+                            </tr>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r7_title">Sobra do Mês &amp; Saldo Inteligente</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value cell-value--none"><span data-i18n="comp_r7_free">—</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r7_pro">Calcula se o dinheiro cobre as contas</span></span></td>
+                            </tr>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r8_title">Cores de Destaque Personalizadas</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value cell-value--none"><span data-i18n="comp_r8_free">—</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r8_pro">Personalize o visual</span></span></td>
+                            </tr>
+                            <tr class="compare__row">
+                                <th class="compare__rowhead" scope="row" data-i18n="comp_r9_title">Experiência de Uso</th>
+                                <td class="compare__cell"><span class="cell-label" data-i18n="comp_col_free">Kitta Gratuito</span><span class="cell-value cell-value--plain"><span data-i18n="comp_r9_free">Com anúncios discretos</span></span></td>
+                                <td class="compare__cell compare__cell--pro"><span class="cell-label" data-i18n="comp_col_pro">Kitta Pro</span><span class="cell-value"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-check" /></svg><span data-i18n="comp_r9_pro">100% Livre de Anúncios</span></span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- chamada final -->
+        <section class="cta" aria-labelledby="cta-title">
+            <div class="container cta__inner">
+                <div class="cta__copy">
+                    <h2 class="cta__title" id="cta-title" data-i18n="final_title">Organize as contas do mês em poucos
+                        minutos</h2>
+                    <p class="cta__text" data-i18n="final_text">Baixe o Kitta no Google Play. A versão gratuita já
+                        resolve o dia a dia, sem login e sem conexão com o banco.</p>
+                </div>
+                <a class="btn btn--light btn--lg"
+                    href="https://play.google.com/store/apps/details?id=com.joanatas.kitta" target="_blank"
+                    rel="noopener">
+                    <svg class="icon icon--fill" aria-hidden="true" focusable="false"><use href="#i-play" /></svg>
+                    <span data-i18n="cta_download">Baixar no Google Play</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- rodape -->
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <a class="brand brand--footer" href="#topo" aria-label="Kitta">
+                <img class="brand__mark" src="assets/img/logo.png" alt="" width="36" height="36">
+                <span class="brand__name">Kitta</span>
+            </a>
+            <ul class="footer-links">
+                <li><a class="footer-links__link" href="#sobre" data-i18n="footer_about">Sobre o Kitta</a></li>
+                <li><a class="footer-links__link" href="#recursos" data-i18n="footer_features">Recursos</a></li>
+                <li><a class="footer-links__link" href="#comparativo" data-i18n="footer_pro">Kitta Pro</a></li>
+                <li><a class="footer-links__link" href="privacy/index.html" data-i18n="footer_privacy">Política de Privacidade</a></li>
+                <li><a class="footer-links__link" href="app-ads.txt" target="_blank" rel="noopener">app-ads.txt</a></li>
+                <li><a class="footer-links__link" href="mailto:joanatas.dev@gmail.com" data-i18n="footer_contact">Contato</a></li>
+            </ul>
+            <p class="site-footer__copy" data-i18n="footer_copy">© 2026 Kitta — Desenvolvido por Joanatas Martins.
+                Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- i18n e comportamento -->
+    <script src="assets/js/translations.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>

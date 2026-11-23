@@ -1,0 +1,650 @@
+/* ---------- fonte local (variavel: opsz + wght) ---------- */
+@font-face {
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Bricolage Grotesque";
+    font-style: normal;
+    font-weight: 200 800;
+    font-display: swap;
+    src: url("../fonts/bricolage-grotesque-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---------- tokens ---------- */
+:root {
+    --brand-900: #0a3f3a;
+    --brand-800: #095f54;
+    --brand-700: #0b7567;
+    --brand-200: #b9ddd3;
+    --brand-100: #d9ede6;
+    --brand-50: #f1f8f5;
+
+    --ink: #10231f;
+    --ink-2: #3d524d;
+    --ink-3: #586d68;
+
+    --surface: #ffffff;
+    --line: #dce9e4;
+    --line-strong: #c4d9d1;
+
+    --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-body: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+    --s-1: 0.25rem;
+    --s-2: 0.5rem;
+    --s-3: 0.75rem;
+    --s-4: 1rem;
+    --s-5: 1.5rem;
+    --s-6: 2rem;
+    --s-7: 3rem;
+
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --r-xl: 28px;
+
+    --shadow-sm: 0 1px 2px rgb(10 63 58 / 0.05), 0 1px 3px rgb(10 63 58 / 0.04);
+    --shadow-md: 0 2px 4px rgb(10 63 58 / 0.04), 0 8px 24px -6px rgb(10 63 58 / 0.10);
+
+    --gutter: clamp(1rem, 4vw, 2rem);
+    --header-h: 68px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* compatibilidade: o link ativo do menu usa esta variavel em estilo inline */
+    --ant-primary: var(--brand-700);
+}
+
+/* ---------- base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--brand-50);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+    margin: 0;
+}
+
+ul {
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+strong {
+    font-weight: 650;
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 3px solid var(--brand-700);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+::selection {
+    background: var(--brand-100);
+}
+
+/* ---------- botoes ---------- */
+.ant-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    min-height: 40px;
+    padding: 0 var(--s-4);
+    border: 1px solid transparent;
+    border-radius: var(--r-md);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease),
+        box-shadow 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.ant-btn-primary {
+    background: var(--brand-700);
+    color: #fff;
+    box-shadow: 0 1px 2px rgb(10 63 58 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.12);
+}
+
+.ant-btn-primary:hover {
+    background: var(--brand-800);
+    box-shadow: 0 6px 16px -4px rgb(11 117 103 / 0.45);
+    transform: translateY(-1px);
+}
+
+.ant-btn-default {
+    background: var(--surface);
+    border-color: var(--line-strong);
+    color: var(--ink);
+}
+
+.ant-btn-default:hover {
+    background: var(--brand-50);
+    border-color: var(--brand-700);
+    color: var(--brand-800);
+}
+
+/* ---------- cabecalho ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgb(255 255 255 / 0.92);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+    border-bottom: 1px solid var(--line);
+}
+
+.navbar-container {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+    min-height: var(--header-h);
+    max-width: calc(1160px + var(--gutter) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+}
+
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    border-radius: var(--r-sm);
+}
+
+.brand-logo-img {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgb(10 63 58 / 0.2);
+}
+
+.brand-title {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    margin-inline: auto;
+}
+
+.navbar-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--s-3);
+    border-radius: var(--r-sm);
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    font-weight: 550;
+    transition: color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.navbar-link:hover {
+    color: var(--brand-800);
+    background: var(--brand-100);
+}
+
+.navbar-cta {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+}
+
+/* seletor de idioma: <select> nativo sobreposto */
+.lang-selector-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 40px;
+    padding: 0 var(--s-3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: border-color 0.2s var(--ease), background-color 0.2s var(--ease);
+}
+
+.lang-selector-container:hover {
+    border-color: var(--brand-700);
+    background: var(--brand-50);
+}
+
+.lang-selector-container:focus-within {
+    outline: 3px solid var(--brand-700);
+    outline-offset: 2px;
+}
+
+.lang-icon {
+    font-size: 0.95rem;
+    line-height: 1;
+}
+
+.lang-arrow {
+    color: var(--ink-3);
+    font-size: 0.8rem;
+}
+
+.lang-text-full {
+    display: none;
+}
+
+.ant-select-lang {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+@media (min-width: 1100px) {
+    .lang-text-full {
+        display: inline;
+    }
+
+    .lang-text-short {
+        display: none;
+    }
+}
+
+/* ---------- conteudo ---------- */
+.main-wrapper {
+    max-width: calc(880px + var(--gutter) * 2);
+    margin-inline: auto;
+    padding: var(--s-6) var(--gutter) clamp(3rem, 8vw, 5rem);
+}
+
+.ant-card {
+    border: 1px solid var(--line);
+    border-radius: var(--r-xl);
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+.ant-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-3) var(--s-4);
+    padding: clamp(1.25rem, 4vw, 2rem) clamp(1.25rem, 4vw, 2.5rem);
+    border-bottom: 1px solid var(--line);
+    background: var(--brand-50);
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 3.6vw, 2.1rem);
+    font-weight: 720;
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+}
+
+.ant-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px var(--s-3);
+    border: 1px solid var(--brand-200);
+    border-radius: 999px;
+    background: var(--brand-100);
+    color: var(--brand-900);
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 650;
+    letter-spacing: 0;
+    line-height: 1.4;
+}
+
+.ant-card-body {
+    padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.doc-p {
+    max-width: 68ch;
+    margin-top: var(--s-3);
+    font-size: 1.025rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+}
+
+.doc-p:first-child {
+    margin-top: 0;
+}
+
+.doc-h3 {
+    margin-top: var(--s-7);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.4vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+}
+
+.doc-p+.doc-h3,
+.doc-ul+.doc-h3,
+.ant-table-wrapper+.doc-h3 {
+    margin-top: var(--s-7);
+}
+
+.doc-h3+.doc-p {
+    margin-top: var(--s-3);
+}
+
+.doc-ul {
+    display: grid;
+    gap: var(--s-3);
+    max-width: 68ch;
+    margin-top: var(--s-4);
+}
+
+.doc-ul li {
+    position: relative;
+    padding-left: 1.5rem;
+    font-size: 1.025rem;
+    line-height: 1.7;
+    color: var(--ink-2);
+}
+
+.doc-ul li::before {
+    content: "";
+    position: absolute;
+    top: 0.72em;
+    left: 0.2rem;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--brand-700);
+}
+
+.text-link {
+    color: var(--brand-700);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+    transition: color 0.2s var(--ease);
+}
+
+.text-link:hover {
+    color: var(--brand-900);
+}
+
+code {
+    padding: 2px 7px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--brand-50);
+    color: var(--brand-900);
+    font-family: var(--font-mono);
+    font-size: 0.82em;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* tabela de permissoes */
+.ant-table-wrapper {
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+}
+
+.ant-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.ant-table th {
+    padding: var(--s-3) var(--s-4);
+    background: var(--brand-50);
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+}
+
+.ant-table td {
+    padding: var(--s-4);
+    vertical-align: top;
+    font-size: 0.975rem;
+    line-height: 1.6;
+    color: var(--ink-2);
+}
+
+.ant-table tbody tr+tr td {
+    border-top: 1px solid var(--line);
+}
+
+.ant-table td:first-child {
+    color: var(--ink);
+}
+
+.ant-table td:first-child code {
+    display: inline-block;
+    margin-block: 2px;
+}
+
+/* Caixa de contato */
+.ant-alert {
+    display: flex;
+    gap: var(--s-4);
+    padding: var(--s-4) var(--s-5);
+    border: 1px solid var(--brand-200);
+    border-left: 4px solid var(--brand-700);
+    border-radius: var(--r-md);
+    background: var(--brand-50);
+    line-height: 1.8;
+    color: var(--ink-2);
+}
+
+.ant-alert-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    align-self: flex-start;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-sm);
+    background: var(--brand-100);
+    color: var(--brand-700);
+    font-size: 1.05rem;
+}
+
+.ant-alert-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- rodape ---------- */
+.ant-footer {
+    padding: var(--s-6) var(--gutter) var(--s-7);
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-1) var(--s-5);
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    color: var(--ink-2);
+    font-size: 0.925rem;
+    font-weight: 550;
+    border-radius: var(--r-sm);
+    transition: color 0.2s var(--ease);
+}
+
+.footer-links a:hover {
+    color: var(--brand-700);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.ant-footer>p {
+    max-width: 60rem;
+    margin: var(--s-4) auto 0;
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--ink-3);
+}
+
+/* ---------- movimento reduzido ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 1099.98px) {
+    .navbar-btn-privacy {
+        display: none;
+    }
+}
+
+@media (max-width: 899.98px) {
+
+    /* os mesmos links estao no rodape e no botao "voltar ao inicio" do conteudo */
+    .navbar-menu {
+        display: none;
+    }
+
+    .navbar-cta {
+        margin-left: auto;
+    }
+}
+
+@media (max-width: 599.98px) {
+    .navbar-container {
+        gap: var(--s-3);
+    }
+
+    .navbar-cta .ant-btn-primary {
+        display: none;
+    }
+
+    .lang-icon {
+        display: none;
+    }
+
+    .ant-card {
+        border-radius: var(--r-lg);
+    }
+
+    .ant-alert {
+        padding: var(--s-4);
+    }
+
+    /* tabela vira lista: permissao em cima, finalidade embaixo */
+    .ant-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .ant-table,
+    .ant-table tbody,
+    .ant-table tr,
+    .ant-table td {
+        display: block;
+        width: 100%;
+    }
+
+    .ant-table tbody tr+tr {
+        border-top: 1px solid var(--line);
+    }
+
+    .ant-table tbody tr+tr td {
+        border-top: 0;
+    }
+
+    .ant-table td {
+        padding: var(--s-3) var(--s-4);
+    }
+
+    .ant-table td:first-child {
+        padding-bottom: 0;
+    }
+}
