@@ -39,6 +39,13 @@
         <symbol id="i-bars" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10" /><line x1="12" y1="20" x2="12" y2="4" /><line x1="6" y1="20" x2="6" y2="14" /></symbol>
         <symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z" /></symbol>
         <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" /><path d="M13 13l6 6" /></symbol>
+        <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></symbol>
+        <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" /><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" /><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" /><line x1="2" y1="2" x2="22" y2="22" /></symbol>
+        <symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6" /><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13" /></symbol>
+        <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+        <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01" /><path d="M2 8.82a15 15 0 0 1 20 0" /><path d="M5 12.859a10 10 0 0 1 14 0" /><path d="M8.5 16.429a5 5 0 0 1 7 0" /></symbol>
+        <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol>
+        <symbol id="i-credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" /></symbol>
     </svg>
 
     <a class="skip-link" href="#conteudo" data-i18n="skip_link">Ir para o conteúdo</a>
@@ -152,54 +159,94 @@
 
                             <ul class="bills">
                                 <li class="bills__item">
-                                    <label class="bill bill--soon" data-amount="1200" data-days="2">
-                                        <input class="bill__input" type="checkbox">
-                                        <span class="bill__mark" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                                    <div class="bill-swipe__bg bill-swipe__bg--ignore" aria-hidden="true">
+                                        <svg class="icon" focusable="false"><use href="#i-eye-off" /></svg>
+                                        <span data-swipe-label="ignore">Ignorar</span>
+                                    </div>
+                                    <div class="bill-swipe__bg bill-swipe__bg--pay" aria-hidden="true">
+                                        <span data-swipe-label="pay">Pagar</span>
+                                        <svg class="icon" focusable="false"><use href="#i-check" /></svg>
+                                    </div>
+                                    <div class="bill" data-amount="1200" data-offset="-2" data-status="pending">
+                                        <span class="bill__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-house" /></svg></span>
                                         <span class="bill__text">
                                             <span class="bill__name" data-i18n="demo_b1">Aluguel</span>
                                             <span class="bill__due"></span>
                                         </span>
-                                        <span class="bill__amount">1.200,00</span>
-                                    </label>
+                                        <span class="bill__values">
+                                            <span class="bill__amount">R$ 1.200,00</span>
+                                            <span class="bill__status">Vencida</span>
+                                        </span>
+                                    </div>
                                 </li>
                                 <li class="bills__item">
-                                    <label class="bill bill--soon" data-amount="120" data-days="4">
-                                        <input class="bill__input" type="checkbox">
-                                        <span class="bill__mark" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                                    <div class="bill-swipe__bg bill-swipe__bg--ignore" aria-hidden="true">
+                                        <svg class="icon" focusable="false"><use href="#i-eye-off" /></svg>
+                                        <span data-swipe-label="ignore">Ignorar</span>
+                                    </div>
+                                    <div class="bill-swipe__bg bill-swipe__bg--pay" aria-hidden="true">
+                                        <span data-swipe-label="pay">Pagar</span>
+                                        <svg class="icon" focusable="false"><use href="#i-check" /></svg>
+                                    </div>
+                                    <div class="bill" data-amount="120" data-offset="0" data-status="pending">
+                                        <span class="bill__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-wifi" /></svg></span>
                                         <span class="bill__text">
                                             <span class="bill__name" data-i18n="demo_b2">Internet</span>
                                             <span class="bill__due"></span>
                                         </span>
-                                        <span class="bill__amount">120,00</span>
-                                    </label>
+                                        <span class="bill__values">
+                                            <span class="bill__amount">R$ 120,00</span>
+                                            <span class="bill__status">Vence hoje!</span>
+                                        </span>
+                                    </div>
                                 </li>
                                 <li class="bills__item">
-                                    <label class="bill bill--later" data-amount="180" data-days="8">
-                                        <input class="bill__input" type="checkbox">
-                                        <span class="bill__mark" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                                    <div class="bill-swipe__bg bill-swipe__bg--ignore" aria-hidden="true">
+                                        <svg class="icon" focusable="false"><use href="#i-eye-off" /></svg>
+                                        <span data-swipe-label="ignore">Ignorar</span>
+                                    </div>
+                                    <div class="bill-swipe__bg bill-swipe__bg--pay" aria-hidden="true">
+                                        <span data-swipe-label="pay">Pagar</span>
+                                        <svg class="icon" focusable="false"><use href="#i-check" /></svg>
+                                    </div>
+                                    <div class="bill" data-amount="180" data-offset="4" data-status="pending">
+                                        <span class="bill__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-zap" /></svg></span>
                                         <span class="bill__text">
                                             <span class="bill__name" data-i18n="demo_b3">Luz</span>
                                             <span class="bill__due"></span>
                                         </span>
-                                        <span class="bill__amount">180,00</span>
-                                    </label>
+                                        <span class="bill__values">
+                                            <span class="bill__amount">R$ 180,00</span>
+                                            <span class="bill__status">Aguardando pagamento</span>
+                                        </span>
+                                    </div>
                                 </li>
                                 <li class="bills__item">
-                                    <label class="bill bill--later" data-amount="950" data-days="13">
-                                        <input class="bill__input" type="checkbox">
-                                        <span class="bill__mark" aria-hidden="true"><svg class="icon icon--check" focusable="false"><use href="#i-check" /></svg></span>
+                                    <div class="bill-swipe__bg bill-swipe__bg--ignore" aria-hidden="true">
+                                        <svg class="icon" focusable="false"><use href="#i-eye-off" /></svg>
+                                        <span data-swipe-label="ignore">Ignorar</span>
+                                    </div>
+                                    <div class="bill-swipe__bg bill-swipe__bg--pay" aria-hidden="true">
+                                        <span data-swipe-label="pay">Pagar</span>
+                                        <svg class="icon" focusable="false"><use href="#i-check" /></svg>
+                                    </div>
+                                    <div class="bill" data-amount="950" data-offset="10" data-status="pending">
+                                        <span class="bill__icon" aria-hidden="true"><svg class="icon" focusable="false"><use href="#i-credit-card" /></svg></span>
                                         <span class="bill__text">
                                             <span class="bill__name" data-i18n="demo_b4">Cartão</span>
                                             <span class="bill__due"></span>
                                         </span>
-                                        <span class="bill__amount">950,00</span>
-                                    </label>
+                                        <span class="bill__values">
+                                            <span class="bill__amount">R$ 950,00</span>
+                                            <span class="bill__status">Aguardando pagamento</span>
+                                        </span>
+                                    </div>
                                 </li>
                             </ul>
 
                             <p class="sheet__hint" id="demo-hint">
                                 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-pointer" /></svg>
-                                <span data-i18n="demo_hint">Experimente: marque as contas como pagas</span>
+                                <span data-i18n="demo_hint">Arraste ← para pagar · → para ignorar</span>
                             </p>
                         </div>
                     </div>
